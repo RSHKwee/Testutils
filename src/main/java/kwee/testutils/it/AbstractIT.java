@@ -21,6 +21,9 @@ import kwee.logger.MyLogger;
 import kwee.testutils.finder.ExeFinder;
 import kwee.testutils.finder.JarFinder;
 
+/**
+ * IT tests for checking if build resulted in executable images.
+ */
 public abstract class AbstractIT {
   private static final Logger LOGGER = MyLogger.getLogger();
   private Path jarPath;
@@ -43,7 +46,11 @@ public abstract class AbstractIT {
     }
   }
 
-  // In de met Failsafe uitgevoerde integratietest
+  /**
+   * Check if jar has a manifest.
+   * 
+   * @throws Exception
+   */
   @Test
   public void jarShouldHaveCorrectManifest() throws Exception {
     LOGGER.log(Level.INFO, "jarShouldHaveCorrectManifest");
@@ -52,11 +59,16 @@ public abstract class AbstractIT {
       assertNotNull(manifest);
       assertEquals(mainClassName(),
           manifest.getMainAttributes().getValue("Main-Class"));
-      // Controleer of de hoofdklasse daadwerkelijk in het JAR aanwezig is
+      // Check if the main class is present in the JAR
       assertNotNull(jar.getEntry(mainClassPath()));
     }
   }
 
+  /**
+   * Check if the jar can be executed.
+   * 
+   * @throws Exception
+   */
   @Test
   public void jarShouldStartSuccessfully() throws Exception {
     LOGGER.log(Level.INFO, "jarShouldStartSuccessfull");
@@ -69,8 +81,7 @@ public abstract class AbstractIT {
 
     if (exited) {
       // Het proces is afgesloten, wat betekent dat het niet blijft draaien —
-      // lees de
-      // uitvoer om de foutreden te vinden
+      // lees de uitvoer om de foutreden te vinden
       String output = new String(process.getInputStream().readAllBytes());
       fail("Het proces is voortijdig afgesloten, uitvoer:\n" + output);
     } else {
@@ -79,6 +90,11 @@ public abstract class AbstractIT {
     }
   }
 
+  /**
+   * Check if the excutable can be execurted.
+   * 
+   * @throws Exception
+   */
   @Test
   public void exeShouldStartSuccessfully() throws Exception {
     LOGGER.log(Level.INFO, "exeShouldStartSuccessfully");
@@ -94,25 +110,21 @@ public abstract class AbstractIT {
 
     ProcessBuilder pb = new ProcessBuilder(exe.getAbsolutePath());
     pb.redirectErrorStream(true);
-    // Werkmap instellen op target, zodat de exe indien nodig nabijgelegen
-    // bestanden
-    // kan vinden
     pb.directory(exe.getParentFile());
     Process process = pb.start();
 
     boolean exited = process.waitFor(5, TimeUnit.SECONDS);
     if (exited) {
       String output = new String(process.getInputStream().readAllBytes());
-      fail("osmmapper.exe is afgesloten, exitcode " + process.exitValue()
-          + ", uitvoer:\n" + output);
+      fail("osmmapper.exe is aborted, exitcode " + process.exitValue()
+          + ", output:\n" + output);
     } else {
-      // Verzamel eerst alle childprocessen en beëindig ze
+      // Collect all Child proecess and end them
       process.descendants().forEach(ProcessHandle::destroyForcibly);
-      // Beëindig vervolgens het hoofdproces
+      // End the main process
       process.destroyForcibly();
-      // Wacht even om te bevestigen dat het proces daadwerkelijk is afgesloten
+      // Wait till process has stopped/closed
       process.waitFor(3, TimeUnit.SECONDS);
     }
   }
-
 }

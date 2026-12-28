@@ -26,6 +26,26 @@
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
     </dependency>
+	<dependency>
+      <groupId>tokyo.northside</groupId>
+      <artifactId>assertj-swing-junit-jupiter</artifactId>
+      <version>${assertj-swing-junit-jupiter.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>org.junit.jupiter</groupId>
+          <artifactId>junit-jupiter</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.junit.jupiter</groupId>
+          <artifactId>junit-jupiter-api</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.junit.jupiter</groupId>
+          <artifactId>junit-jupiter-params</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+	
   </dependencies>
   
   <distributionManagement>
