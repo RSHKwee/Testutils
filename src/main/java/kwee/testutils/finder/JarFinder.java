@@ -8,9 +8,14 @@ import java.util.Optional;
 import java.util.jar.Attributes;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.stream.Stream;
 
+import kwee.logger.MyLogger;
+
 public final class JarFinder {
+  private static final Logger LOGGER = MyLogger.getLogger();
 
   private JarFinder() {
     // Utility class
@@ -57,6 +62,8 @@ public final class JarFinder {
    * Zoekt in de standaard "target" directory.
    */
   public static Path findExecutableJarInTarget() throws IOException {
+    LOGGER.log(Level.INFO,
+        "findExecutableJarInTarget / Target dir: " + Paths.get("target"));
     return findExecutableJar(Paths.get("target"));
   }
 

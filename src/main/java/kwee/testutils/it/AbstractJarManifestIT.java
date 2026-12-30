@@ -3,12 +3,9 @@ package kwee.testutils.it;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.concurrent.TimeUnit;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 import java.util.logging.Level;
@@ -18,16 +15,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import kwee.logger.MyLogger;
-import kwee.testutils.finder.ExeFinder;
 import kwee.testutils.finder.JarFinder;
 
 /**
  * IT tests for checking if build resulted in executable images.
  */
-public abstract class AbstractITJarManifest {
+public abstract class AbstractJarManifestIT {
   private static final Logger LOGGER = MyLogger.getLogger();
   private Path jarPath;
-  private Path exePath;
 
   protected abstract String mainClassName();
 
@@ -39,6 +34,7 @@ public abstract class AbstractITJarManifest {
   @BeforeEach
   public void setUp() {
     try {
+      MyLogger.setup(Level.INFO, null, false);
       jarPath = JarFinder.findExecutableJarInTarget();
       assertTrue(jarPath.toFile().exists());
     } catch (IOException e) {

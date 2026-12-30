@@ -47,24 +47,6 @@ public abstract class AbstractIT {
   }
 
   /**
-   * Check if jar has a manifest.
-   * 
-   * @throws Exception
-   */
-  @Test
-  public void jarShouldHaveCorrectManifest() throws Exception {
-    LOGGER.log(Level.INFO, "jarShouldHaveCorrectManifest");
-    try (JarFile jar = new JarFile(jarPath.toFile().toString())) {
-      Manifest manifest = jar.getManifest();
-      assertNotNull(manifest);
-      assertEquals(mainClassName(),
-          manifest.getMainAttributes().getValue("Main-Class"));
-      // Check if the main class is present in the JAR
-      assertNotNull(jar.getEntry(mainClassPath()));
-    }
-  }
-
-  /**
    * Check if the jar can be executed.
    * 
    * @throws Exception
